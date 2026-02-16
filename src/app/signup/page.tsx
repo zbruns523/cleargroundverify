@@ -24,8 +24,7 @@ export default function SignupPage() {
     });
 
     if (res.ok) {
-      // Full page navigation so middleware sees the Set-Cookie immediately
-      window.location.href = next;
+      window.location.href = next; // full-page redirect so middleware sees cookie
       return;
     }
 
@@ -35,7 +34,7 @@ export default function SignupPage() {
   }
 
   return (
-    <section className="max-w-md mx-auto space-y-4">
+    <section className="mx-auto max-w-md space-y-4">
       <h1 className="text-2xl font-bold">Create your reviewer account</h1>
       <form onSubmit={submit} className="grid gap-3">
         <input
@@ -65,16 +64,19 @@ export default function SignupPage() {
           minLength={6}
         />
         {err && <div className="text-sm text-red-600">{err}</div>}
+
         <button
-          className="rounded-xl bg-black text-white px-4 py-3"
+          type="submit"
           disabled={busy}
+          className="inline-flex items-center justify-center rounded-lg bg-brand-500 px-4 py-3 text-white transition-colors hover:bg-brand-600 disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-brand-300 focus:ring-offset-2"
         >
           {busy ? "Creating…" : "Create account"}
         </button>
       </form>
+
       <p className="text-sm">
         Already have an account?{" "}
-        <a className="underline" href={`/login?next=${encodeURIComponent(next)}`}>
+        <a className="underline underline-offset-2 text-brand-600 hover:text-brand-700" href={`/login?next=${encodeURIComponent(next)}`}>
           Sign in
         </a>
       </p>

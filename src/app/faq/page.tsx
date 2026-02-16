@@ -9,7 +9,7 @@ export default function FAQPage() {
     <section>
       <h1 className="text-3xl font-bold">FAQ</h1>
       <div className="mt-6 grid md:grid-cols-2 gap-6">
-        {faqs.map((f,i)=>(
+        {faqs.map((f, i) => (
           <div key={i} className="rounded-2xl border bg-white p-6 shadow-sm">
             <div className="font-semibold">{f.q}</div>
             <p className="mt-2 text-sm text-zinc-600">{f.a}</p>

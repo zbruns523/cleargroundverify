@@ -1,11 +1,23 @@
+// middleware.ts
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-const PROTECTED_PREFIXES = ["/reviewer", "/crm"];
+// Only protect these concrete prefixes — avoid overly broad "/" or "/:path*"
+const PROTECTED = [
+  "/reviewer",
+  "/reviewer/(.*)",
+  "/crm",
+  "/crm/(.*)",
+];
 
 export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
-  const needsAuth = PROTECTED_PREFIXES.some(p => pathname.startsWith(p));
+
+  // Fast path: if not protected, do nothing
+  const needsAuth = PROTECTED.some((m) => {
+    // simple prefix check for our small set
+    return pathname === m.replace("/(.*)", "") || pathname.startsWith(m.replace("/(.*)", "/"));
+  });
   if (!needsAuth) return NextResponse.next();
 
   const token = req.cookies.get("cg_session")?.value;
@@ -15,10 +27,16 @@ export function middleware(req: NextRequest) {
     url.searchParams.set("next", pathname);
     return NextResponse.redirect(url);
   }
+
   return NextResponse.next();
 }
 
-// middleware.ts
+// IMPORTANT: use explicit patterns; avoid "/:path*" (that’s what was triggering Next’s bad regex builder)
 export const config = {
-  matcher: ["/reviewer/:path*", "/crm/:path*"], // no "/account" here
+  matcher: [
+    "/reviewer",
+    "/reviewer/(.*)",
+    "/crm",
+    "/crm/(.*)",
+  ],
 };
